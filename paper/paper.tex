@@ -1,0 +1,461 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\onehalfspacing
+
+% Title
+\title{\textbf{Do Implied Volatility Signals Predict Post-Earnings Returns?\\[6pt]
+\large Evidence from OptionMetrics (1996--2025) and the\\Decay of Informed Trading Signals After Publication}}
+
+\author{Xuran (Jerry) Lyu\\[4pt]
+\textit{Duke University, M.A. Economics}\\[2pt]
+\texttt{xuran236@gmail.com}}
+
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+We investigate whether the speed and asymmetry of implied volatility (IV) changes in the options market before earnings announcements predict post-earnings stock returns. Building on the theoretical framework of Ni, Pan, and Poteshman (2008), who found that non-market-maker net demand for volatility predicts future realized volatility using proprietary CBOE data, we conduct an out-of-sample test using publicly available OptionMetrics implied volatility data spanning 1996--2025. Our sample comprises 2,868 earnings events across 32 large-cap U.S. stocks. We construct nine IV-based signals---including IV speed, call/put IV asymmetry, skew changes, and volume surges---and test their predictive power for one-day and five-day post-earnings returns. We find that \textbf{none of the IV signals exhibit statistically significant predictive power} in either the pre-publication period (1996--2007) or the post-publication period (2008--2025). The only signal showing significance is the pre-earnings stock price drift, which predicts post-earnings returns in the early period ($\rho = 0.076$, $p = 0.009$) but vanishes after 2008. Our results suggest that publicly observable IV data does not contain sufficient information to predict earnings surprises, consistent with the interpretation that the informational content documented in Ni, Pan, and Poteshman (2008) was embedded in non-public order flow data rather than in equilibrium prices.
+
+\medskip
+\noindent\textbf{Keywords:} implied volatility, earnings announcements, informed trading, options market, anomaly decay, market efficiency
+
+\medskip
+\noindent\textbf{JEL Classification:} G12, G13, G14
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ===========================================================
+\section{Introduction}
+% ===========================================================
+
+The question of whether options markets contain information about future stock returns has been a central topic in financial economics. Options, by their nature, allow traders to express directional views with leverage and limited downside, making them a natural venue for informed trading. If traders with private information about upcoming earnings choose to trade in the options market, their activity should leave detectable ``fingerprints'' in publicly observable option prices and implied volatilities.
+
+Ni, Pan, and Poteshman (2008, hereafter NPS) provided compelling evidence along these lines. Using proprietary data from the Chicago Board Options Exchange (CBOE) covering 1990--2001, they showed that non-market-maker net demand for volatility predicts future realized stock volatility. Crucially, they found that the price impact of volatility demand increases by approximately 40\% in the days leading up to earnings announcements, suggesting that informed traders actively use the options market around these events.
+
+A natural follow-up question is whether these patterns are detectable in publicly available data. If informed traders' activity moves option prices, then the resulting implied volatility changes should, in principle, be observable by all market participants. However, the efficient markets hypothesis suggests that once such patterns become known, rational traders will exploit them until the signals are arbitraged away.
+
+This paper addresses two related questions:
+
+\begin{enumerate}[leftmargin=2em]
+    \item Do publicly observable IV patterns before earnings announcements predict post-earnings stock returns?
+    \item If such predictive patterns existed historically, have they decayed following the publication of NPS (2008)?
+\end{enumerate}
+
+We construct a comprehensive dataset of 2,868 earnings events for 32 large-cap U.S. stocks spanning nearly three decades (1996--2025), using OptionMetrics data accessed through WRDS. For each earnings event, we compute nine IV-based signals from the 20 trading days preceding the announcement, including the rate of ATM IV increase (IV speed), the asymmetry between put and call IV slopes (IV speed asymmetry), changes in the volatility skew, abnormal option volume, and the put-call volume ratio.
+
+Our main finding is a null result: none of the IV signals exhibit statistically significant predictive power for post-earnings returns in either the pre-publication (1996--2007) or post-publication (2008--2025) period. This null result is itself informative---it suggests that the informational content documented by NPS was embedded in the \textit{composition} of order flow (market maker vs.\ non-market maker, opening vs.\ closing trades) rather than in the equilibrium prices that result from this trading activity.
+
+The one exception is the pre-earnings stock price drift, which shows a significant positive correlation with post-earnings returns in the early period ($\rho = 0.076$, $p = 0.009$) but completely vanishes in the post-publication period ($\rho = -0.019$, $p = 0.436$). This is consistent with the anomaly decay hypothesis: a predictable pattern that existed in returns data was discovered, published, and subsequently arbitraged away by market participants.
+
+% ===========================================================
+\section{Literature Review}
+% ===========================================================
+
+\subsection{Informed Trading in Options Markets}
+
+The theoretical foundation for informed trading in options markets dates to Black (1975), who argued that informed traders may prefer options due to their inherent leverage. Easley, O'Hara, and Srinivas (1998) developed a formal model showing that informed traders choose between stock and options markets based on relative costs, and that options order flow contains information about future stock prices.
+
+Empirical evidence has broadly supported this view. Pan and Poteshman (2006) showed that the put-call ratio from newly opened options positions predicts future stock returns, with a one-standard-deviation increase in the put-call ratio associated with a 40 basis point decrease in next-week returns. Importantly, they found that this predictive power comes from opening (rather than closing) trades, consistent with informed traders establishing new positions.
+
+\subsection{Ni, Pan, and Poteshman (2008)}
+
+NPS is the key reference for our study. They decomposed CBOE option volume into market maker and non-market maker components and constructed a measure of ``net demand for volatility'' from non-market maker trading. Their central finding was that this measure positively predicts future \textit{realized volatility}, with the relationship strengthening significantly around earnings announcements. The economic mechanism they proposed is that informed traders who anticipate large earnings-related moves (in either direction) buy volatility through straddles or strangles, pushing up implied volatility before the announcement.
+
+An important distinction is that NPS predicted realized volatility (a non-directional measure), not the direction of post-earnings returns. Our study extends this by testing whether the \textit{asymmetry} in IV changes---which should reflect directional information---predicts signed returns. If informed traders buy calls (puts) before positive (negative) surprises, the resulting call-put IV asymmetry should predict the direction of the earnings surprise and subsequent return.
+
+A further critical distinction is that NPS used \textit{non-public} CBOE data that decomposed order flow by trader type. Our study, by contrast, uses only publicly available implied volatility data. If the information content is fully reflected in equilibrium IV levels, we should detect similar patterns. If, however, the information resides in the \textit{composition} of order flow that produces those equilibrium prices, then publicly observable IV may be insufficient.
+
+\subsection{Anomaly Decay and Publication Effects}
+
+A growing literature documents that published anomalies tend to weaken or disappear after publication. McLean and Pontiff (2016) examined 97 published return predictors and found that average post-publication returns decline by 58\%. Chordia, Subrahmanyam, and Tong (2014) documented the disappearance of short-term return anomalies, attributing this to increased algorithmic trading and market efficiency.
+
+In a related vein, the post-earnings announcement drift (PEAD)---first documented by Ball and Brown (1968) and extensively studied by Bernard and Thomas (1989)---has also shown signs of attenuation in recent decades. Our study contributes to this literature by examining whether IV-based signals around earnings have decayed over time, using the publication of NPS (2008) as a natural experiment, and by documenting the decay of pre-earnings price drift.
+
+% ===========================================================
+\section{Data and Methodology}
+% ===========================================================
+
+\subsection{Data Sources}
+
+All data are accessed through the Wharton Research Data Services (WRDS) platform. We use the following databases:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{OptionMetrics} (\texttt{optionm}): Daily option prices, implied volatilities, Greeks, and volume from yearly tables \texttt{opprcd\{YYYY\}} (1996--2025). Underlying stock prices from \texttt{secprd\{YYYY\}}. Ticker-to-security ID mapping from \texttt{secnmd}.
+    \item \textbf{IBES} (\texttt{ibes}): Earnings announcement dates, actual EPS, and consensus median estimates from \texttt{actu\_epsus} and \texttt{statsumu\_epsus}.
+    \item \textbf{Compustat} (\texttt{comp}): Backup source for earnings dates via \texttt{fundq}.
+\end{itemize}
+
+\subsection{Sample Construction}
+
+We begin with a candidate list of 36 large-cap U.S. stocks across six sectors (see Appendix~\ref{sec:universe}). We deliberately exclude stocks that went public after 1996 (e.g., Google, Meta, Tesla) to ensure consistent coverage across both sub-periods. After matching to OptionMetrics, 32 tickers have sufficient data; four candidates (including ABBV, which was spun off from Abbott in 2013, and DELL, which was taken private in 2013--2018) are excluded from part or all of the sample due to incomplete coverage.\footnote{Our results are robust to including these tickers for the years in which they are available.}
+
+For each stock-quarter, we identify the earnings announcement date and construct a 20-trading-day lookback window preceding the announcement. We require:
+\begin{itemize}[leftmargin=2em]
+    \item At least 5 valid trading days with ATM IV observations in the lookback window
+    \item Options with days-to-expiry between 10 and 60 calendar days
+    \item Absolute delta $|\delta| \in [0.2, 0.8]$ (excluding deep in-the-money and deep out-of-the-money options)
+    \item Positive volume and bid price, non-null implied volatility
+\end{itemize}
+
+The final sample contains \textbf{2,868 earnings events}: 1,204 in the pre-publication period (1996--2007) and 1,664 in the post-publication period (2008--2025).
+
+\begin{table}[H]
+\centering
+\caption{Sample Composition}
+\label{tab:sample}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Period} & \textbf{Years} & \textbf{Tickers} & \textbf{Events} & \textbf{Avg 1d Return} \\
+\midrule
+Pre-Publication  & 1996--2007 & 31 & 1,204 & 0.14\% \\
+Post-Publication & 2008--2025 & 24 & 1,664 & $-$0.23\% \\
+\midrule
+\textbf{Total}   & 1996--2025 & 32 & 2,868 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Signal Construction}
+
+For each earnings event, we compute the following signals from the 20-trading-day lookback window.
+
+\subsubsection{Step 1: Daily ATM IV Series}
+
+On each trading day $t$, we select the at-the-money (ATM) call and put options as those with delta closest to $+0.5$ and $-0.5$, respectively, from the filtered option universe. We compute:
+\begin{align}
+    \text{ATM IV}_t &= \frac{1}{2}\left(\text{IV}_t^{\text{call}} + \text{IV}_t^{\text{put}}\right) \\
+    \text{IV Skew}_t &= \text{IV}_t^{\text{put}} - \text{IV}_t^{\text{call}}
+\end{align}
+
+\subsubsection{Step 2: Pre-Earnings Signals}
+
+From the daily ATM IV series over the lookback window $\{t-20, \ldots, t-1\}$, we compute nine signals:
+
+\begin{table}[H]
+\centering
+\caption{Signal Definitions}
+\label{tab:signals}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Signal} & \textbf{Definition} \\
+\midrule
+\texttt{iv\_speed} & Linear regression slope of ATM IV over the lookback window \\
+\texttt{iv\_accel} & Quadratic coefficient ($2a$) from fitting $at^2 + bt + c$ to ATM IV \\
+\texttt{iv\_change} & $\text{ATM IV}_{t-1} - \text{ATM IV}_{t-20}$ \\
+\texttt{iv\_level} & ATM IV on the last day before earnings \\
+\texttt{iv\_speed\_asym} & $\text{slope}(\text{Put IV}) - \text{slope}(\text{Call IV})$; positive implies puts rising faster \\
+\texttt{skew\_change} & Change in IV skew (last 3 days avg minus first 3 days avg) \\
+\texttt{pc\_ratio\_change} & Change in put-call volume ratio over the lookback period \\
+\texttt{volume\_surge} & Abnormal option volume: $\frac{\text{avg volume (last 5d)} - \text{avg volume (prior 15d)}}{\text{avg volume (prior 15d)}}$ \\
+\texttt{pre\_drift} & Cumulative stock log return over the lookback period \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The core signal of interest, \texttt{iv\_speed\_asym}, captures the directional asymmetry of informed trading. Under the NPS hypothesis, if informed traders expect positive earnings surprises, they buy calls, pushing call IV up faster than put IV (negative asymmetry). If they expect negative surprises, they buy puts, creating positive asymmetry.
+
+\subsubsection{Step 3: Outcome Variables}
+
+We measure post-earnings returns as:
+\begin{itemize}[leftmargin=2em]
+    \item \texttt{post\_return\_1d}: Log return on the first trading day after the announcement
+    \item \texttt{post\_return\_5d}: Cumulative log return over 5 trading days after the announcement
+\end{itemize}
+
+Where available from IBES, we also compute the earnings surprise as $(\text{Actual EPS} - \text{Median Estimate}) / |\text{Median Estimate}|$.
+
+% ===========================================================
+\section{Results}
+% ===========================================================
+
+\subsection{Sample Overview}
+
+Figure~\ref{fig:sample} presents the distribution of our sample. Panel (a) shows the number of earnings events by year, with consistent coverage across both sub-periods. Panel (b) displays the top 15 stocks by event count. Panel (c) compares the distribution of post-earnings one-day returns across periods, showing slightly positive mean returns pre-publication ($\mu = 0.14\%$) and slightly negative post-publication ($\mu = -0.23\%$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/fig1_sample.png}
+    \caption{Sample Distribution. (a) Earnings events by year and period. (b) Top 15 stocks by number of earnings events. (c) Distribution of post-earnings one-day log returns, pre-publication (orange) vs.\ post-publication (blue).}
+    \label{fig:sample}
+\end{figure}
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:desc} reports summary statistics for all signals and outcome variables, partitioned by period. Several patterns are noteworthy. First, pre-earnings IV increases faster in the post-publication period (mean \texttt{iv\_speed} = 0.0021 vs.\ 0.0010), possibly reflecting increased speculative options activity. Second, average pre-earnings IV levels are lower post-publication (28.8\% vs.\ 34.2\%), consistent with the secular decline in equity volatility. Third, post-earnings one-day returns are slightly positive pre-publication (0.14\%) and slightly negative post-publication ($-$0.23\%), suggesting a shift in the earnings announcement premium over time.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Statistics by Period}
+\label{tab:desc}
+\small
+\begin{tabular}{l rrrr rrrr}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Pre-Publication (N=1,204)}} & \multicolumn{4}{c}{\textbf{Post-Publication (N=1,664)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{Variable} & Mean & Std & Median & & Mean & Std & Median & \\
+\midrule
+\texttt{iv\_speed}       & 0.0010 & 0.0034 & 0.0006 & & 0.0021 & 0.0039 & 0.0016 & \\
+\texttt{iv\_accel}       & 0.0002 & 0.0008 & 0.0001 & & $-$0.0001 & 0.0009 & 0.0000 & \\
+\texttt{iv\_change}      & 0.0186 & 0.0631 & 0.0133 & & 0.0362 & 0.0774 & 0.0257 & \\
+\texttt{iv\_level}       & 0.3420 & 0.1489 & 0.3096 & & 0.2883 & 0.1283 & 0.2620 & \\
+\texttt{skew\_change}    & $-$0.0003 & 0.0164 & 0.0002 & & 0.0024 & 0.0258 & 0.0011 & \\
+\texttt{iv\_speed\_asym} & 0.0000 & 0.0009 & 0.0000 & & 0.0002 & 0.0012 & 0.0001 & \\
+\texttt{volume\_surge}   & 0.2814 & 1.0916 & 0.0363 & & 0.2659 & 0.7168 & 0.0907 & \\
+\texttt{pre\_drift}      & $-$0.0003 & 0.1227 & 0.0079 & & 0.0109 & 0.0689 & 0.0141 & \\
+\midrule
+\texttt{post\_ret\_1d}   & 0.0014 & 0.0444 & 0.0003 & & $-$0.0023 & 0.0383 & $-$0.0014 & \\
+\texttt{post\_ret\_5d}   & 0.0027 & 0.0615 & 0.0025 & & $-$0.0002 & 0.0761 & $-$0.0001 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correlation Analysis}
+
+Table~\ref{tab:corr} presents Pearson correlations between each signal and post-earnings returns, computed separately for the pre-publication and post-publication periods.
+
+\begin{table}[H]
+\centering
+\caption{Signal--Return Correlations by Period}
+\label{tab:corr}
+\small
+\begin{tabular}{l rr rr}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Pre-Publication}} & \multicolumn{2}{c}{\textbf{Post-Publication}} \\
+ & \multicolumn{2}{c}{\textbf{(1996--2007, N=1,204)}} & \multicolumn{2}{c}{\textbf{(2008--2025, N=1,664)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Signal} & $\rho$(1d) & $p$-value & $\rho$(1d) & $p$-value \\
+\midrule
+\texttt{iv\_speed}         & 0.028  & 0.325 & $-$0.001 & 0.958 \\
+\texttt{iv\_accel}         & 0.012  & 0.680 & $-$0.026 & 0.287 \\
+\texttt{iv\_change}        & 0.032  & 0.268 &    0.010 & 0.676 \\
+\texttt{iv\_level}         & 0.051$^{*}$ & 0.076 &    0.028 & 0.256 \\
+\texttt{skew\_change}      & 0.009  & 0.760 & $-$0.016 & 0.512 \\
+\texttt{pc\_ratio\_change} & $-$0.007 & 0.797 & $-$0.053$^{**}$ & 0.030 \\
+\texttt{volume\_surge}     & $-$0.004 & 0.881 & $-$0.032 & 0.191 \\
+\texttt{iv\_speed\_asym}   & 0.003  & 0.924 &    0.002 & 0.932 \\
+\texttt{pre\_drift}        & 0.076$^{***}$ & 0.009 & $-$0.019 & 0.436 \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$}
+\end{tabular}
+\end{table}
+
+The key finding is stark: \textbf{the core IV signals (\texttt{iv\_speed\_asym}, \texttt{skew\_change}, \texttt{iv\_speed}) show no significant predictive power in either period.} The correlations are economically negligible (all $|\rho| < 0.04$) and statistically indistinguishable from zero.
+
+Two signals merit brief discussion. First, \texttt{pre\_drift} (the pre-earnings cumulative stock return) is the only signal that achieves strong significance ($\rho = 0.076$, $p = 0.009$) in the pre-publication period. This is related to the well-documented pre-earnings announcement drift (Ball and Brown, 1968; Bernard and Thomas, 1989), and this effect completely disappears post-publication ($p = 0.436$), consistent with anomaly decay. Second, \texttt{pc\_ratio\_change} shows marginal significance in the post-publication period ($\rho = -0.053$, $p = 0.030$), suggesting that increases in put-call ratios weakly predict negative post-earnings returns.
+
+\textbf{Multiple testing adjustment.} With 9 signals, 2 outcome horizons, and 2 sub-periods, we conduct 36 hypothesis tests. Applying a Bonferroni correction at the 5\% level requires $p < 0.0014$ for significance. Under this adjustment, \texttt{pre\_drift} in the pre-publication period ($p = 0.009$) loses significance, and \texttt{pc\_ratio\_change} ($p = 0.030$) is clearly insignificant. This further strengthens the conclusion that no IV signal reliably predicts post-earnings returns.
+
+\subsection{Correlation Heatmap}
+
+Figure~\ref{fig:heatmap} visualizes the full correlation structure between signals and outcomes. The heatmap confirms that the correlation landscape is uniformly weak, with no signal-outcome pair exceeding $|\rho| = 0.08$ except for \texttt{pre\_drift} in the pre-publication period.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/fig4_heatmap.png}
+    \caption{Correlation heatmaps: signals vs.\ post-earnings returns. Left: Pre-publication (1996--2007). Right: Post-publication (2008--2025). Cell values show Pearson $\rho$ with significance stars. Color scale ranges from $-0.15$ (red) to $+0.15$ (green).}
+    \label{fig:heatmap}
+\end{figure}
+
+\subsection{Scatter Plot Analysis}
+
+Figure~\ref{fig:scatter} presents scatter plots of the three primary IV signals against post-earnings one-day returns, with the top row showing pre-publication data and the bottom row showing post-publication data. In all six panels, the data exhibit the characteristic ``cloud'' pattern of near-zero correlation, with no discernible relationship between signal values and return outcomes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/phase2b_pre_vs_post.png}
+    \caption{Scatter plots of key IV signals vs.\ post-earnings one-day returns. Top row: Pre-publication (1996--2007). Bottom row: Post-publication (2008--2025). Green dots indicate positive returns; red dots indicate negative returns. Correlation coefficients, $p$-values, and sample sizes are shown in each panel.}
+    \label{fig:scatter}
+\end{figure}
+
+\subsection{Quintile Analysis}
+
+To assess nonlinear relationships that correlations might miss, we sort earnings events into quintiles based on each signal and examine average post-earnings returns within each quintile.
+
+Figure~\ref{fig:quintiles} shows the quintile analysis for three key signals across both periods. The pattern is inconsistent: there is no monotonic relationship between signal quintiles and post-earnings returns in any panel. The quintile spreads (Q5 minus Q1 average returns) are small and show no consistent pattern across periods or signals.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/fig3_quintiles.png}
+    \caption{Quintile analysis for key signals. Each panel shows average one-day (dark) and five-day (light) post-earnings returns by signal quintile. Top row: Pre-publication. Bottom row: Post-publication. Error bars show standard errors. Spread values (Q5$-$Q1) are annotated.}
+    \label{fig:quintiles}
+\end{figure}
+
+Figure~\ref{fig:quintile_spread} provides a direct comparison of the quintile spreads across periods for \texttt{iv\_speed\_asym} and \texttt{skew\_change}. Both signals show negative spreads in both periods, indicating that if anything, higher signal values are associated with \textit{lower} post-earnings returns---the opposite of the NPS prediction. The magnitudes are small and statistically insignificant.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figs/phase2b_quintile_comparison.png}
+    \caption{Top-bottom quintile return spreads: pre-publication (orange) vs.\ post-publication (blue). Left: \texttt{iv\_speed\_asym}. Right: \texttt{skew\_change}. All spreads are economically small and statistically insignificant.}
+    \label{fig:quintile_spread}
+\end{figure}
+
+\subsection{Rolling Window Analysis}
+
+To examine whether signal predictive power varies over time in a more granular way, we compute five-year rolling window correlations between each key signal and post-earnings one-day returns.
+
+Figure~\ref{fig:rolling} shows the rolling correlations for \texttt{iv\_speed\_asym} and \texttt{skew\_change}. The correlations fluctuate around zero throughout the sample period with no persistent trend. There is no evidence of a structural break around the NPS publication date (2008, marked by the red dashed line). The oscillation pattern is consistent with sampling noise rather than a genuine time-varying signal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/fig5_rolling.png}
+    \caption{Rolling five-year Pearson correlations between IV signals and post-earnings one-day returns. Left: \texttt{iv\_speed\_asym}. Right: \texttt{skew\_change}. The red dashed line marks 2008, the publication year of NPS. Sample sizes for selected windows are annotated.}
+    \label{fig:rolling}
+\end{figure}
+
+\subsection{IV Level Comparison Across Periods}
+
+Figure~\ref{fig:ivlevel} compares the distribution of pre-earnings ATM implied volatility levels across the two periods. Pre-publication IV levels average 34.2\%, while post-publication levels average 28.8\%. This decline is consistent with the secular trend of decreasing equity volatility and increased options market liquidity over the past two decades.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/fig6_iv_level.png}
+    \caption{Distribution of pre-earnings ATM implied volatility levels. Orange: Pre-publication (1996--2007, $\mu = 0.342$). Blue: Post-publication (2008--2025, $\mu = 0.288$).}
+    \label{fig:ivlevel}
+\end{figure}
+
+% ===========================================================
+\section{Discussion}
+% ===========================================================
+
+\subsection{Why Do Public IV Signals Fail?}
+
+Our null result for IV-based signals admits several interpretations:
+
+\textbf{Information vs.\ Price.} The most compelling explanation is that the informational content documented by NPS resides in the \textit{composition} of order flow---specifically, whether trades are initiated by informed non-market-makers and whether they represent new position openings. This micro-level information is not fully reflected in the equilibrium implied volatilities that we observe. Market makers set bid-ask spreads to account for adverse selection, and the resulting transaction prices (and hence implied volatilities) represent a noisy, attenuated signal of the underlying information flow.
+
+\textbf{Aggregation problem.} Our ATM IV measure aggregates across all option contracts near the money. If informed traders concentrate in specific strikes or maturities, their impact on a broad ATM IV measure may be diluted. NPS, by contrast, could isolate the specific trades of non-market-makers.
+
+\textbf{Market efficiency.} Even in the pre-publication period, market makers and sophisticated traders may have been aware of IV patterns around earnings and priced them efficiently. The ``new'' finding in NPS was not that IV rises before earnings (this is well known), but that the composition of the trading behind the IV rise contains directional information.
+
+\subsection{The Decay of Pre-Earnings Price Drift}
+
+The one significant signal---\texttt{pre\_drift}---tells an interesting story of anomaly decay. In the pre-publication period, stocks that drifted upward before earnings tended to have positive post-earnings returns ($\rho = 0.076$, $p = 0.009$). This pre-announcement drift is related to the well-documented post-earnings announcement drift (PEAD) first identified by Ball and Brown (1968) and further studied by Bernard and Thomas (1989), and may reflect informed traders or well-connected analysts buying shares ahead of positive earnings surprises.
+
+By the post-publication period, this signal completely vanishes ($\rho = -0.019$, $p = 0.436$). This pattern aligns with the broader finding of McLean and Pontiff (2016) that published anomalies decay by 58\% on average, and with Chordia et al.\ (2014), who attribute anomaly attenuation to increased algorithmic trading and market liquidity. The pre-earnings drift anomaly appears to have been fully arbitraged away.
+
+\subsection{Limitations}
+
+Several limitations should be noted. First, our sample is limited to 32 large-cap stocks with high option liquidity; the results may differ for smaller or less liquid names where informed trading could have a larger price impact. Second, we use raw log returns rather than market-adjusted or risk-adjusted returns, which may introduce noise from systematic market movements. Third, earnings announcements are clustered in time (many firms report within the same few weeks each quarter), which induces cross-sectional correlation in post-earnings returns and may lead to understated standard errors in our correlation tests. Fourth, our ATM IV measure uses end-of-day data; intraday IV movements during the trading day could contain information that is lost in daily aggregation. Finally, we do not observe open interest changes at the individual trader level, which NPS identified as a key source of predictive power.
+
+\subsection{Implications for Practitioners}
+
+Our results carry a cautionary message for quantitative traders: publicly available IV data around earnings does not contain exploitable directional signals. Strategies based on IV speed, IV asymmetry, or skew changes are unlikely to generate consistent alpha. The informational edge, if it exists, requires access to disaggregated order flow data---which is not publicly available from most exchanges.
+
+% ===========================================================
+\section{Conclusion}
+% ===========================================================
+
+This paper provides a comprehensive out-of-sample test of whether publicly observable implied volatility patterns before earnings announcements predict post-earnings stock returns. Using 2,868 earnings events across 32 stocks and nearly three decades of data from OptionMetrics, we find that:
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{IV-based signals have no predictive power.} The core signals motivated by NPS (2008)---IV speed, IV asymmetry, and skew changes---show near-zero and statistically insignificant correlations with post-earnings returns in both the pre-publication (1996--2007) and post-publication (2008--2025) periods.
+
+    \item \textbf{The null result is not due to anomaly decay.} Because the signals were never significant in the pre-publication period either, the failure is not attributable to the signal being ``arbitraged away'' after NPS was published.
+
+    \item \textbf{The information resides in order flow composition, not prices.} The distinction between our null result and the positive findings of NPS highlights the importance of disaggregated, non-public order flow data for detecting informed trading.
+
+    \item \textbf{Pre-earnings price drift has decayed.} The only significant signal in the early period---the pre-earnings stock return drift---completely disappears after 2008, contributing to the literature on post-publication anomaly decay.
+\end{enumerate}
+
+Future work could extend this analysis by incorporating OptionMetrics' standardized volatility surface data (\texttt{vsurfd}), open interest changes as a proxy for new vs.\ closing positions, or intraday option data that might better capture the timing of informed trades.
+
+% ===========================================================
+% REFERENCES
+% ===========================================================
+\newpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{description}[leftmargin=1.5em, labelindent=0em, font=\normalfont]
+
+\item Ball, R., \& Brown, P. (1968). An empirical evaluation of accounting income numbers. \textit{Journal of Accounting Research}, 6(2), 159--178.
+
+\item Bernard, V.L., \& Thomas, J.K. (1989). Post-earnings-announcement drift: Delayed price response or risk premium? \textit{Journal of Accounting Research}, 27, 1--36.
+
+\item Black, F. (1975). Fact and fantasy in the use of options. \textit{Financial Analysts Journal}, 31(4), 36--41.
+
+\item Chordia, T., Subrahmanyam, A., \& Tong, Q. (2014). Have capital market anomalies attenuated in the recent era of high liquidity and trading activity? \textit{Journal of Accounting and Economics}, 58(1), 41--58.
+
+\item Easley, D., O'Hara, M., \& Srinivas, P.S. (1998). Option volume and stock prices: Evidence on where informed traders trade. \textit{The Journal of Finance}, 53(2), 431--465.
+
+\item McLean, R.D., \& Pontiff, J. (2016). Does academic research destroy stock return predictability? \textit{The Journal of Finance}, 71(1), 5--32.
+
+\item Ni, S.X., Pan, J., \& Poteshman, A.M. (2008). Volatility information trading in the option market. \textit{The Journal of Finance}, 63(3), 1059--1091.
+
+\item Pan, J., \& Poteshman, A.M. (2006). The information in option volume for future stock prices. \textit{The Review of Financial Studies}, 19(3), 871--908.
+
+\end{description}
+
+% ===========================================================
+% APPENDIX
+% ===========================================================
+\newpage
+\appendix
+\section{Stock Universe}
+\label{sec:universe}
+
+\begin{table}[H]
+\centering
+\caption{Stocks in Sample}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Sector} & \textbf{Tickers} & \textbf{Sector} & \textbf{Tickers} \\
+\midrule
+Technology     & AAPL, MSFT, INTC, ORCL  & Healthcare   & JNJ, PFE, MRK, ABBV \\
+               & CSCO, IBM, DELL, QCOM   &              & BMY, AMGN \\
+Financials     & JPM, BAC, GS, MS        & Consumer     & WMT, HD, MCD, KO \\
+               & C, WFC, AIG             &              & PEP, PG \\
+Energy/Indust. & XOM, CVX, GE, CAT       & Telecom      & T, VZ, DIS, CMCSA \\
+               & BA, MMM                 &              & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Expanded Results: Post-Publication Period (45 Stocks)}
+
+In a supplementary analysis, we expanded the stock universe to 45 tickers including post-2000 IPOs (e.g., GOOG, META, TSLA, NFLX, AMD) and examined the post-publication period (2020--2025) with 595 earnings events. The results were consistent with our main findings: no IV signal achieved statistical significance, with $|\rho| < 0.07$ for all signal--return pairs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/phase2_iv_signals.png}
+    \caption{Expanded sample analysis (2020--2025, 45 stocks, 595 events). All correlations are statistically insignificant.}
+    \label{fig:expanded}
+\end{figure}
+
+\end{document}
